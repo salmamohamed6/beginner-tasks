@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Beginner Tasks - HTML &amp; CSS</title>
+
+        <!-- Bonus: custom favicon (an inline SVG, so no extra file is needed) -->
+        <link rel="icon" type="image/svg+xml"
+            href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e38826'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='34' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3ES%3C/text%3E%3C/svg%3E">
+
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+
+        <main>
+
+            <!-- =========================================================
+       TASK 1 - Registration Form
+       HTML only on purpose: no CSS is applied to this form.
+       ========================================================= -->
+            <section class="block">
+                <h2 class="block__title">1) Registration Form</h2>
+
+                <h1>Diversity &amp; inclusion Training</h1>
+
+                <form action="#" method="post">
+                    <div>
+                        <label for="name">Name</label><br>
+                        <input type="text" id="name" name="name"
+                            placeholder="Your full name" autocomplete="name"
+                            required>
+                    </div>
+
+                    <div>
+                        <label for="password">Password</label><br>
+                        <input type="password" id="password" name="password"
+                            placeholder="password" minlength="8"
+                            autocomplete="new-password" required>
+                    </div>
+
+                    <div>
+                        <label for="email">Email</label><br>
+                        <input type="email" id="email" name="email"
+                            placeholder="you@example.com" autocomplete="email"
+                            required>
+                    </div>
+
+                    <div>
+                        <label for="tel">Tel</label><br>
+                        <input type="tel" id="tel" name="tel"
+                            placeholder="+20 100 000 0000"
+                            pattern="[+0-9 ]{7,16}" autocomplete="tel">
+                    </div>
+
+                    <div>
+                        <label for="company">organization or Company</label><br>
+                        <textarea id="company" name="company" rows="4"
+                            cols="40"></textarea>
+                    </div>
+
+                    <fieldset>
+                        <legend>Registration type</legend>
+
+                        <input type="checkbox" id="cb-business"
+                            name="type_checkbox" value="business">
+                        <label for="cb-business">Business</label><br>
+
+                        <input type="checkbox" id="cb-educator"
+                            name="type_checkbox" value="educator">
+                        <label for="cb-educator">Educator</label><br>
+
+                        <input type="checkbox" id="cb-parent"
+                            name="type_checkbox" value="parent">
+                        <label for="cb-parent">Parent</label><br>
+
+                        <input type="checkbox" id="cb-student"
+                            name="type_checkbox" value="student">
+                        <label for="cb-student">Student</label><br>
+
+                        <input type="checkbox" id="cb-other"
+                            name="type_checkbox" value="other">
+                        <label for="cb-other">Other</label>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Registration type</legend>
+
+                        <input type="radio" id="rb-business" name="type_radio"
+                            value="business">
+                        <label for="rb-business">Business</label><br>
+
+                        <input type="radio" id="rb-educator" name="type_radio"
+                            value="educator">
+                        <label for="rb-educator">Educator</label><br>
+
+                        <input type="radio" id="rb-parent" name="type_radio"
+                            value="parent">
+                        <label for="rb-parent">Parent</label><br>
+
+                        <input type="radio" id="rb-student" name="type_radio"
+                            value="student">
+                        <label for="rb-student">Student</label><br>
+
+                        <input type="radio" id="rb-other" name="type_radio"
+                            value="other">
+                        <label for="rb-other">other</label>
+                    </fieldset>
+
+                    <button type="submit">Submit</button>
+                </form>
+            </section>
+
+            <!-- =========================================================
+       TASK 2 - Three-Column Preview Section (HTML + CSS)
+       ========================================================= -->
+            <section class="block">
+                <h2 class="block__title">2) Three-Column Preview Section</h2>
+
+                <div class="preview">
+                    <article class="preview__col preview__col--sedans"
+                        id="sedans">
+                        <svg class="preview__icon" viewBox="0 0 64 36"
+                            aria-hidden="true">
+                            <path
+                                d="M9 21l7-11h26l7 11h6a4 4 0 0 1 4 4v6H5v-6a4 4 0 0 1 4-4z"
+                                fill="currentColor" />
+                            <circle cx="17" cy="31" r="4.5"
+                                fill="currentColor" />
+                            <circle cx="47" cy="31" r="4.5"
+                                fill="currentColor" />
+                        </svg>
+                        <h3>SEDANS</h3>
+                        <p>Choose a sedan for its affordability and excellent
+                            fuel economy. Ideal for cruising in the city or on
+                            your next road trip.</p>
+                        <a class="preview__btn" href="#sedans">Submit</a>
+                    </article>
+
+                    <article class="preview__col preview__col--suvs" id="suvs">
+                        <svg class="preview__icon" viewBox="0 0 64 36"
+                            aria-hidden="true">
+                            <path
+                                d="M6 20l5-13h32l6 13h7a4 4 0 0 1 4 4v7H3v-7a4 4 0 0 1 3-4z"
+                                fill="currentColor" />
+                            <circle cx="17" cy="31" r="4.5"
+                                fill="currentColor" />
+                            <circle cx="47" cy="31" r="4.5"
+                                fill="currentColor" />
+                        </svg>
+                        <h3>SUVs</h3>
+                        <p>Take an SUV for its spacious interior, power, and
+                            versatility. Perfect for your next family vacation
+                            and off-road adventures.</p>
+                        <a class="preview__btn" href="#suvs">Submit</a>
+                    </article>
+
+                    <article class="preview__col preview__col--luxury"
+                        id="luxury">
+                        <svg class="preview__icon" viewBox="0 0 64 36"
+                            aria-hidden="true">
+                            <path
+                                d="M8 22l8-12h24l8 12h8a4 4 0 0 1 4 4v5H4v-5a4 4 0 0 1 4-4z"
+                                fill="currentColor" />
+                            <circle cx="17" cy="31" r="4.5"
+                                fill="currentColor" />
+                            <circle cx="47" cy="31" r="4.5"
+                                fill="currentColor" />
+                            <path
+                                d="M52 4l1.6 4.4L58 10l-4.4 1.6L52 16l-1.6-4.4L46 10l4.4-1.6z"
+                                fill="currentColor" />
+                        </svg>
+                        <h3>LUXURY</h3>
+                        <p>Cruise in the best car brands without the bloated
+                            prices. Enjoy the enhanced comfort of a luxury
+                            rental and arrive in style.</p>
+                        <a class="preview__btn" href="#luxury">Submit</a>
+                    </article>
+                </div>
+            </section>
+
+            <!-- =========================================================
+       TASK 3 - Pricing Plans Section (HTML + CSS)
+       ========================================================= -->
+            <section class="block">
+                <h2 class="block__title">3) Pricing Plans Section</h2>
+
+                <div class="pricing">
+                    <article class="plan">
+                        <h3 class="plan__name">Free</h3>
+                        <p class="plan__for">For Hobbyists</p>
+                        <p class="plan__price">$0</p>
+                        <ul class="plan__features">
+                            <li>1 User</li>
+                            <li>Limited Download</li>
+                            <li>No Editable files</li>
+                        </ul>
+                        <a class="plan__btn" href="#free">Subscribe</a>
+                    </article>
+
+                    <article class="plan plan--recommended">
+                        <span class="plan__badge">Recommended</span>
+                        <h3 class="plan__name">Pro</h3>
+                        <p class="plan__for">For Agencies</p>
+                        <p class="plan__price">$40</p>
+                        <ul class="plan__features">
+                            <li>3 Users</li>
+                            <li>Unlimited Download</li>
+                            <li>Fully Editable File</li>
+                            <li>200+ Icons Package</li>
+                            <li>Multiple Users</li>
+                        </ul>
+                        <a class="plan__btn" href="#pro">Subscribe</a>
+                    </article>
+                </div>
+            </section>
+
+            <!-- =========================================================
+       BONUS CHALLENGE
+       ========================================================= -->
+            <section class="block">
+                <h2 class="block__title">Bonus Challenge</h2>
+
+                <h3>Image Mapping</h3>
+                <p>Every colour below is a clickable area that goes to a
+                    different link.</p>
+                <img class="map"
+                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='150'%3E%3Crect width='200' height='150' fill='%23e38826'/%3E%3Crect x='200' width='200' height='150' fill='%23006970'/%3E%3Crect x='400' width='200' height='150' fill='%23004241'/%3E%3C/svg%3E"
+                    alt="Three clickable areas: sedans, SUVs and luxury"
+                    width="600" height="150" usemap="#carmap">
+                <map name="carmap">
+                    <area shape="rect" coords="0,0,200,150" href="#sedans"
+                        alt="Sedans">
+                    <area shape="rect" coords="200,0,400,150" href="#suvs"
+                        alt="SUVs">
+                    <area shape="rect" coords="400,0,600,150" href="#luxury"
+                        alt="Luxury">
+                </map>
+
+                <h3>Progress Bar</h3>
+                <label for="progress">Task completion</label>
+                <progress id="progress" value="70" max="100">70%</progress>
+                <span>70%</span>
+            </section>
+
+        </main>
+
+    </body>
+
+</html>

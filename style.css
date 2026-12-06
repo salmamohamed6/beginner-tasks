@@ -1,0 +1,270 @@
+/* =========================================================
+   Base layout
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1b1b1b;
+  background: #f4f4f4;
+}
+
+.block {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+.block__title {
+  font-size: 1.1rem;
+  color: #666;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 8px;
+}
+
+/* Task 1 (the registration form) is left unstyled on purpose. */
+
+/* =========================================================
+   Task 2 - Three-column preview section
+   ========================================================= */
+
+.preview {
+  display: flex;
+  flex-wrap: wrap;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.preview__col {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 40px 32px;
+  color: #ffffff;
+}
+
+.preview__col--sedans {
+  background: #e38826;
+}
+
+.preview__col--suvs {
+  background: #006970;
+}
+
+.preview__col--luxury {
+  background: #004241;
+}
+
+.preview__icon {
+  width: 56px;
+  height: 34px;
+  margin-bottom: 24px;
+  opacity: 0.85;
+}
+
+.preview__col h3 {
+  margin: 0 0 16px;
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+}
+
+.preview__col p {
+  margin: 0 0 32px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  opacity: 0.92;
+}
+
+.preview__btn {
+  margin-top: auto;
+  display: inline-block;
+  padding: 12px 28px;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  background: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.preview__col--sedans .preview__btn {
+  color: #e38826;
+}
+
+.preview__col--suvs .preview__btn {
+  color: #006970;
+}
+
+.preview__col--luxury .preview__btn {
+  color: #004241;
+}
+
+.preview__col .preview__btn:hover {
+  background: transparent;
+  color: #ffffff;
+}
+
+/* Mobile: stack the columns */
+
+@media (max-width: 720px) {
+  .preview {
+    flex-direction: column;
+  }
+  .preview__col {
+    flex: 1 1 auto;
+  }
+}
+
+/* =========================================================
+   Task 3 - Pricing plans section
+   ========================================================= */
+
+.pricing {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 24px;
+}
+
+.plan {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 24px;
+  text-align: center;
+  background: #ffffff;
+  border: 2px solid #e3e3e3;
+  border-radius: 16px;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.plan:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* the recommended plan is highlighted */
+
+.plan--recommended {
+  border-color: #004241;
+  box-shadow: 0 10px 30px rgba(0, 66, 65, 0.18);
+  transform: scale(1.03);
+}
+
+.plan__badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #004241;
+  color: #ffffff;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.plan__name {
+  margin: 0 0 4px;
+  font-size: 1.3rem;
+}
+
+.plan__for {
+  margin: 0 0 16px;
+  font-size: 0.85rem;
+  color: #888888;
+}
+
+.plan__price {
+  margin: 0 0 20px;
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+
+.plan__features {
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.plan__features li {
+  position: relative;
+  padding: 8px 0 8px 24px;
+  font-size: 0.9rem;
+  color: #555555;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.plan__features li::before {
+  content: "\2714";
+  position: absolute;
+  left: 0;
+  color: #006970;
+}
+
+.plan__btn {
+  margin-top: auto;
+  display: inline-block;
+  padding: 12px 32px;
+  border-radius: 999px;
+  background: #004241;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.plan__btn:hover {
+  background: #006970;
+}
+
+.plan--recommended .plan__btn {
+  background: #e38826;
+}
+
+.plan--recommended .plan__btn:hover {
+  background: #c9741c;
+}
+
+/* Mobile: one plan per row */
+
+@media (max-width: 720px) {
+  .plan,
+  .plan--recommended {
+    max-width: 100%;
+    transform: none;
+  }
+}
+
+/* =========================================================
+   Bonus challenge
+   ========================================================= */
+
+.map {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+progress {
+  width: 100%;
+  max-width: 400px;
+  height: 18px;
+  vertical-align: middle;
+}
